@@ -24,7 +24,9 @@ The repository contains two models to assessment the piano performance automatic
 2. The bert-based model is that automatically evaluates MIDI data using cosine similarity of pretrained BERT model.
 
 ## Data <a id="chapter-2"></a>
-- To be written
+1. The explanation on features
+2. How to extract major features from midi
+3. Dataset
 
 ## Examples <a id="chapter-3"></a>
 1. Hand-Crated Model
