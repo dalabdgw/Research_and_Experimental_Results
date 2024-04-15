@@ -19,18 +19,20 @@ You can clone the repository and initialize it as follow.
 ```
 The repository contains two models to assessment the piano performance automatically.
 
-The hand-cratfted model assessments 
+1. The hand-cratfted model is that automatically compares and evaluates MIDI data using mathematical logic and algorithms.
 
-The bert-based model assessments 
+2. The bert-based model is that automatically evaluates MIDI data using cosine similarity of pretrained BERT model.
 
 ## Data <a id="chapter-2"></a>
 - To be written
 
 ## Examples <a id="chapter-3"></a>
-- To be written
+1. Hand-Crated Model
+
+2. Bert-Based Model
 
 ## Results <a id="chapter-4"></a>
-- To be written
+- Correlation
 
-## Licens <a id="chapter-5"></a>
+## License <a id="chapter-5"></a>
 - This project is licensed under the <a href="https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/LICENSE">MIT License.</a>
