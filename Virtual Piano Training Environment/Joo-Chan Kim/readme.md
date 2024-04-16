@@ -18,7 +18,7 @@
   </li>
   <li>Unity와 CNN 을 결합하는 방법)  <br> https://ctkim.tistory.com/entry/Unity-%EC%9C%A0%EB%8B%88%ED%8B%B0%EC%97%90%EC%84%9C-AI%EB%AA%A8%EB%8D%B8%ED%99%9C%EC%9A%A9-Onnx-Barracuda</li>
   <li>Vuforia와 Unity 를 이용한 논문 분석 <br> 
-    <p><b>Vuforia는 교차 플랫폼 증강 현실(AR) 및 혼합 현실(MR) 애플리케이션 개발 플랫폼으로, 다양한 하드웨어(모바일 기기와 Microsoft HoloLens 같은 혼합 현실 헤드 마운트 디스플레이(HMD) 등)에서 뛰어난 추적 기능과 성능을 제공함.</b></p> 
+    <p><b>Vuforia는 교차 플랫폼 증강 현실(AR) 및 혼합 현실(MR) 애플리케이션 개발 플랫폼으로, 다양한 하드웨어(모바일 기기와 Microsoft HoloLens 같은 혼합 현실 헤드 마운트 디스플레이(HMD) 등)에서 뛰어난 추적 기능과 성능을 제공함.</b><br>https://developer.vuforia.com/library/getting-started/getting-started-vuforia-engine-unity</p> 
     <h4> Vuforia & Unity 논문 ▼ </h4>
     https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10475199
     <h5>Summary</h5>
