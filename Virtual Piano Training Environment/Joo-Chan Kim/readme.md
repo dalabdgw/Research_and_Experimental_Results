@@ -25,5 +25,25 @@
     <p>이 논문은 증강 현실 (AR) 기술을 영어 회화 교육에 적용하는 방법을 연구한 것입니다. 연구 결과, Unity3D 증강 현실 엔진과 Vuforia SDK를 통합하여 AR 기술을 영어 회화 교육에 적용하고, 합성곱 신경망 (CNN)을 개선하고, 연결주의적 시계열 분류 (CTC-CNN) 기반의 영어 음성 인식 시스템을 제안했습니다. 실험 결과, 제안된 모델은 높은 성능을 보여주며, 소음이 있는 영어 음성 인식에서도 높은 정확도를 보였습니다. 이 연구는 영어 회화 교육에 효과적으로 적용될 수 있으며, 영어 회화 교육의 혁신과 효율성 향상을 위한 새로운 참고 방법을 제공할 수 있습니다.</p>
   </li>
 </ol>
+
 <hr>
-        
+<h3>-04.17-</h3>
+<ol type="I">
+<li>Unity 가상환경 셋팅</li><br>
+<li>리듬게임 Project 판정 분석하기<br>
+2D 리듬게임의 판정 방법은 다음과 같다. <br>
+  <ul>
+    <li>구분석 작업 (Miss,Bad,Good,Perfect) 총 4개로 작업 하였음. </li><br>
+    <li>구분선에 Ontrigger과 Rigid 컴포넌트로 노트를 감지.</li><br>
+    <li>구분선 기준으로 버튼을 눌렀을 때 조건문으로 계산함.</li><br>
+    <li><b>가상 현실에서의 판정 방법은 더 조사 해야 할 것 같다.</b></li>
+  </ul>
+</li> <!--중간 시험 끝나는 주 부터 프로젝트 개발하면서 실습 할 예정이기에 개발 하기 전 구조 설계.-->
+  <li>노트 오브젝트의 대한 디자인 패턴 적용 방법 참고하기(오브젝트 풀링)</li><br>
+  <li>Meta Quest 와 Unity의 작동 구조를 분석(실습)하여야 판정 알고리즘을 작성하기 편할듯 함.</li><br>
+  <li>노트 프리펩을 가상현실에서 피아노 기준으로 생성하기 위해 AR Tracked Object Manager 컴포넌트 기능 공부<br>https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@3.0/manual/tracked-object-manager.html  
+  </li><br>
+  <li>Unity AR Foundation 기능 메뉴얼 <br>
+  https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.0/manual/index.html
+  </li>
+</ol>
