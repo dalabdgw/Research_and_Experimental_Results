@@ -104,6 +104,7 @@
   <li>노트 프리펩을 가상현실에서 피아노 기준으로 생성하기 위해 AR Tracked Object Manager 컴포넌트 기능 공부<br>https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@3.0/manual/tracked-object-manager.html  
   </li><br>
   <li>Unity AR Foundation 기능 메뉴얼 <br>
-  https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.0/manual/index.html
+  https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.0/manual/index.html <br>
+    https://velog.io/@likefeb16220/Unity-ARFoundation-Sample
   </li>
 </ol>
