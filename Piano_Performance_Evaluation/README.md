@@ -27,6 +27,7 @@ The repository contains two models to assessment the piano performance automatic
 1. The explanation on features
 2. How to extract major features from midi
 3. Dataset
+4. Preprocessing
 
 ## Examples <a id="chapter-3"></a>
 1. Hand-Crated Model
@@ -34,7 +35,7 @@ The repository contains two models to assessment the piano performance automatic
 2. Bert-Based Model
 
 ## Results <a id="chapter-4"></a>
-- Correlation
+- Correlation Matrix between Hand-Crafted model and Bert-Based Model
 
 ## License <a id="chapter-5"></a>
 - This project is licensed under the <a href="https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/LICENSE">MIT License.</a>
