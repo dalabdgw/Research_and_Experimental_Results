@@ -71,18 +71,30 @@ data
 - This application facilitates the collection and management of research and experimental data by allowing for the capture of both standardized and subjective evaluation scores alongside MIDI performance data.
 
 ## Usage <a id="chapter-4"></a>
-1. Hand-Crated Model
+1. Hand-Crated Model & Bert-Based Model
 ```
-To be added.
+# 1. Load the Hand-Crated model.
+# 2. Input the piano performance data.
+# 3. The model will evaluate the piano performance automatically and output the results.
 ```
 
-2. Bert-Based Model
+2. Examples
 ```
-To be added.
+# To be added.
 ```
 
 ## Results <a id="chapter-5"></a>
-- Correlation Matrix between Hand-Crafted model and Bert-Based Model
+- Correlation Matrix between Hand-Crafted Model and Bert-Based Model
+  - The correlation matrix between the Hand-Crafted model and Bert-Based model yields the following results:
+    - To be added.
 
+- Correlation Matrix between Human Evaluation and Hand-Crafted Model
+  - The correlation matrix between the Human Evaluation and Hand-Crafted model yields the following results:
+    - To be added.
+      
+- Correlation Matrix between Human Evaluation and Bert-Based Model
+  - The correlation matrix between the Human Evaluation and Bert-Based model yields the following results:
+    - To be added.
+    
 ## License <a id="chapter-6"></a>
 - This project is licensed under the <a href="https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/LICENSE">MIT License.</a>
