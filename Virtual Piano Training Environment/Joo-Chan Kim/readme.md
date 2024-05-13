@@ -108,3 +108,16 @@
     https://velog.io/@likefeb16220/Unity-ARFoundation-Sample
   </li>
 </ol>
+
+<hr>
+<h3>-05.13-</h3>
+<ol type="I">
+<li><b> Unity Develop </b> <br>(피아노 input value 확인 하려면 Asset이 필요함. <br> 현재 Asset 준비가 안되어있어, 개발중인 Ai를 Unity에 삽입 가능한지 연구)</li>
+<li><b>Insert the Ai model into Unity</b> <br> 
+AI 모델을 훈련시키고, 그 모델을 Unity에서 사용할 수 있는 형식으로 변환. TensorFlow Lite나 ONNX와 같은 프레임워크는 모델을 
+  Unity에서 사용할 수 있는 형식으로 변환해야함.
+</li>
+<li><b>자료 모음</b> <br>
+https://docs.unity3d.com/Packages/com.unity.barracuda@1.0/manual/Exporting.html  <br>
+https://github.com/asus4/tf-lite-unity-sample
+</li>
