@@ -119,5 +119,6 @@ AI 모델을 훈련시키고, 그 모델을 Unity에서 사용할 수 있는 형
 </li>
 <li><b>자료 모음</b> <br>
 https://docs.unity3d.com/Packages/com.unity.barracuda@1.0/manual/Exporting.html  <br>
-https://github.com/asus4/tf-lite-unity-sample
+https://github.com/asus4/tf-lite-unity-sample <br>
+https://github.com/asus4/onnxruntime-unity
 </li>
