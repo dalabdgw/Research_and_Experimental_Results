@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\jaeheon\\Desktop\\AR Piano\\UI Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E4346F0C-AAF1-7DE8-4A59-68FEFAE12C33}|Assembly-CSharp.csproj|c:\\users\\jaeheon\\desktop\\ar piano\\ui project\\assets\\scripts\\aruicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4346F0C-AAF1-7DE8-4A59-68FEFAE12C33}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\aruicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ARUIController.cs",
+              "DocumentMoniker": "C:\\Users\\jaeheon\\Desktop\\AR Piano\\UI Project\\Assets\\scripts\\ARUIController.cs",
+              "RelativeDocumentMoniker": "Assets\\scripts\\ARUIController.cs",
+              "ToolTip": "C:\\Users\\jaeheon\\Desktop\\AR Piano\\UI Project\\Assets\\scripts\\ARUIController.cs",
+              "RelativeToolTip": "Assets\\scripts\\ARUIController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABcAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-05-27T05:28:03.702Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
