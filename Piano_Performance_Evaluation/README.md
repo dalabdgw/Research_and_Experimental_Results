@@ -61,12 +61,17 @@ The repository contains two models to assessment the piano performance automatic
 - Features:
   - Supports various music data formats, not just MIDI.
   - Enables in-depth analysis of musical elements and score representation.
-In this study, the Mido library was used for data extraction. Although Mido is more limited in the musical elements it can extract compared to Music21, it sufficiently meets our data extraction needs.
+
+- In this study, the Mido library was used for data extraction. Although Mido is more limited in the musical elements it can extract compared to Music21, it sufficiently meets our data extraction needs.
 
 #### Data Extraction Algorithm
 - The data extraction algorithm follows these steps:
   1. load_midi_data: Loads the MIDI files of the input and target data.
-  2. pre_check: Compares the loaded MIDI information before extracting note, velocity, and duration data.<br>
+  2. pre_check: Compares the loaded MIDI information before extracting features.<br>
+    - Compares track lengths.
+    - Compares track names.
+    - Compares performance durations.
+  3. extract_mid_info: Executed if the result of Precheck() is True.
     - <b>Extract MetaMessage Data</b>
       - Stores tempo separately for time (seconds, BPM, etc.) calculations.      
     - <b>Extract Message Data</b>
@@ -88,10 +93,6 @@ In this study, the Mido library was used for data extraction. Although Mido is m
       - Stores data in 0.1-second intervals.
         - Synchronizes the time bases of input MIDI data and target MIDI data.
         - Compares musical elements at 0.1-second intervals.
-  3. extract_mid_info: Executed if the result of Precheck() is True.
-      - MetaMessage Data Extraction: Stores tempo data for time (seconds, BPM, etc.) calculations.
-      - Message Data Extraction: Processes messages like note_on, note_off, program_change, control_change.
-      - Example: note_on messages include pitch, velocity, and channel.
   4. performance_evaluate: Runs comparison algorithms based on the extracted data.
 
 ### 3. Dataset
