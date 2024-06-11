@@ -25,7 +25,7 @@ The repository contains two models to assessment the piano performance automatic
 2. The bert-based model is that automatically evaluates MIDI data using cosine similarity of pretrained BERT model.
 
 ## MIDI Data<a id="chapter-2"></a>
-1. The explanation on features
+### 1. The explanation on features
 
    |feature|description|
    |:--:|:--:|
@@ -41,9 +41,61 @@ The repository contains two models to assessment the piano performance automatic
    |pedal|Represents the status of the pedal.|
    |pan|Indicates the balance between left and right channels of the audio signal.|
 
-2. MIDI Extraction & Preprocessing
+### 2. MIDI Extraction & Preprocessing
+- The MIDI data extraction and preprocessing process is crucial for analyzing and evaluating piano performance data. This involves extracting various musical elements from MIDI files and preprocessing them into a suitable format for comparison and analysis.
 
-3. Dataset
+#### Data Extraction Libraries
+- Two main Python libraries, Mido and Music21, can be used to process MIDI data.
+
+#### Mido Library
+- Pros: Easy to use, suitable for beginners.
+- Cons: Supports only MIDI data.
+- Features:
+  - Handles input and output of MIDI files.
+  - Processes various message types.
+  - Designed for easy accessibility.
+
+#### Music21 Library
+- Pros: Supports a wide range of musical tasks such as music theory, analysis, and score generation.
+- Cons: Can be challenging for beginners.
+- Features:
+  - Supports various music data formats, not just MIDI.
+  - Enables in-depth analysis of musical elements and score representation.
+
+- In this study, the Mido library was used for data extraction. Although Mido is more limited in the musical elements it can extract compared to Music21, it sufficiently meets our data extraction needs.
+
+#### Data Extraction Algorithm
+- The data extraction algorithm follows these steps:
+  1. load_midi_data: Loads the MIDI files of the input and target data.
+  2. pre_check: Compares the loaded MIDI information before extracting features.<br>
+    - Compares track lengths.
+    - Compares track names.
+    - Compares performance durations.
+  3. extract_mid_info: Executed if the result of Precheck() is True.
+    - <b>Extract MetaMessage Data</b>
+      - Stores tempo separately for time (seconds, BPM, etc.) calculations.      
+    - <b>Extract Message Data</b>
+      - Processes messages through Process_msg(msg) based on msg.type:
+        - note_on:
+          - msg_type (note on/off)
+          - Channel
+          - Note (pitch)
+          - Velocity (intensity of the note)
+          - Count (number of keys pressed within 0.1 seconds)
+          - program_change
+          - control_change:
+            - Classified according to msg.control:
+              - msg.control == 1: 'modulation' (sound effect)
+              - msg.control == 7: 'main_vol' (overall volume)
+              - msg.control == 10: 'pan' (balance between left and right audio signals)
+              - msg.control == 64: 'pedal' (pedal signal)
+              - msg.control == 91 ~ 93: 'depth' (depth of specific effects)
+      - Stores data in 0.1-second intervals.
+        - Synchronizes the time bases of input MIDI data and target MIDI data.
+        - Compares musical elements at 0.1-second intervals.
+  4. performance_evaluate: Runs comparison algorithms based on the extracted data.
+
+### 3. Dataset
 ```bash
 data
 ├── csv
