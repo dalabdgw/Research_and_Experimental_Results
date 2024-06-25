@@ -1,0 +1,6 @@
+filename,tone_score,legato_score,interpretation_score,phrasing_score,melody_score,musicality_score,voicing_score,intonation_score,dynamics_score,dynamics_change_score,tempo_score,tempo_change_score,articulation_score,rhythm_score,pedaling_score
+bach_1,80,70,90,80,70,80,70,90,80,70,80,60,80,70,90
+bach_2,70,80,90,70,80,90,80,90,70,60,70,80,90,80,70
+bach_3,90,70,80,90,80,80,70,80,90,80,80,70,80,90,80
+bach_4,60,80,70,80,90,70,80,70,80,70,90,80,70,80,70
+bach_5,80,70,90,70,80,80,70,90,70,60,70,90,90,70,90
