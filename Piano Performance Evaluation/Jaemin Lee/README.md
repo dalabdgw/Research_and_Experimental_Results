@@ -1,11 +1,11 @@
 # 🎹 Piano Performance Evaluation Dataset
 
-This dataset is built to support the analysis and comparison of expressive piano performances across five composers and multiple performers. It also contains perceptual evaluations provided by both human raters and a rule-based model (Hand_Craft).
+This dataset is built to support the analysis and evaluation of expressive piano performances for five pieces by five performers. It also contains perceptual evaluations provided by four human raters and one rule-based model (Hand_Craft).
 
 The focus of this repository is to provide structured access to:
-- 🎼 Target (score-aligned) reference data
-- 🎧 Performance data from human performers
-- 📝 Evaluation data from both human raters and a computational model
+- 🎼 Target reference data (aligned scores)
+- 🎧 Performance data from five human performers
+- 📝 Evaluation data from four human raters and the Hand_Craft model
 
 ---
 
@@ -13,80 +13,65 @@ The focus of this repository is to provide structured access to:
 
 ```text
 data/
-├── ground_truth/                # Target/reference data
+├── ground_truth/                      # Target/reference scores
 │   ├── jeo/
 │   │   ├── bach/
-│   │   │   ├── bach_note_perfect1_score.csv
-│   │   │   ├── ...
-│   │   └── ...
-│   └── hyunsung/
-│       ├── chopin/
-│       │   ├── chopin_dynamic_bad2_score.csv
-│       │   └── ...
-│
-├── performances/               # Human performer data
+│   │   ├── beethoven/
+│   │   ├── chopin/
+│   │   ├── chopin_prelude/
+│   │   └── mozart/
 │   ├── jungwook/
-│   │   ├── mozart/
-│   │   │   ├── mozart_pedal_perfect_score.csv
-│   │   │   └── ...
-│   │   └── ...
-│   └── jihyun/
-│       ├── beethoven/
-│       │   ├── beethoven_note_bad1_score.csv
-│       │   └── ...
+│   ├── jihyun/
+│   ├── jinhee/
+│   └── hyunsung/
 │
-├── evaluations/                # Evaluations from raters and model
-│   ├── raters/                 # Human raters: 김진희, 박재오, 유현성, 이정욱
-│   │   ├── jihyun/
-│   │   │   ├── bach/
-│   │   │   │   ├── bach_note_perfect2_score.csv
-│   │   │   │   └── ...
-│   │   └── ...
-│   └── hand_craft/            # Scores from model
+├── performances/                     # Performance recordings from performers
+│   ├── jeo/
+│   ├── jungwook/
+│   ├── jihyun/
+│   ├── jinhee/
+│   └── hyunsung/
+│
+├── evaluations/                      # Evaluation scores from human raters and model
+│   ├── raters/                       # Four human raters (김진희, 박재오, 유현성, 이정욱)
+│   │   ├── kim_jinhee/
+│   │   │   ├── jeo/
+│   │   │   ├── jungwook/
+│   │   │   ├── jihyun/
+│   │   │   ├── jinhee/
+│   │   │   └── hyunsung/
+│   │   ├── park_jaeo/
+│   │   ├── yoo_hyunsung/
+│   │   └── lee_jungwook/
+│   │
+│   └── hand_craft/                   # Model-generated scores
+│       ├── jeo/
+│       ├── jungwook/
+│       ├── jihyun/
 │       ├── jinhee/
-│       │   ├── chopin_prelude/
-│       │   │   ├── chopin_prelude_dynamic_bad_score.csv
-│       │   │   └── ...
-│       └── ...
+│       └── hyunsung/
 ```
 
 ---
 
 ## 📦 Dataset Composition
 
-- **Composers Included**: Bach, Beethoven, Chopin, Chopin Prelude, Mozart
+- **Pieces Included**: Works by Bach, Beethoven, Chopin, Chopin (Prelude), Mozart
 - **Performers**: jeo, jungwook, jihyun, jinhee, hyunsung
-- **Evaluators**: 김진희, 박재오, 유현성, 이정욱 + Hand_Craft model
+- **Human Raters**: 김진희 (kim_jinhee), 박재오 (park_jaeo), 유현성 (yoo_hyunsung), 이정욱 (lee_jungwook)
+- **Model**: hand_craft (rule-based evaluation)
 
-Each piece is annotated under the following categories:
+Each evaluated piece is annotated under the following categories:
 - `note`, `dynamic`, `pedal`
-- `perfect1`, `perfect2`, `bad1`, `bad2`
+- Performance quality tags: `perfect1`, `perfect2`, `bad1`, `bad2`
 
-Each file is a `.csv` file named as:
-`[composer]_[category]_[performance_quality]_score.csv`
-
----
-
-## 🧾 License
-
-This dataset is distributed under **CC BY 4.0 License**. Use is permitted with proper attribution.
-
----
-
-## 📚 Citation
-
-Please cite this project as:
-
-```bibtex
-@misc{pianoeval_project,
-  title={Piano Performance Evaluation Dataset with Human and Model Scores},
-  author={Your Research Group},
-  year={2025},
-  note={GitHub repository},
-  url={https://github.com/your-org/pianoeval}
-}
+File naming format:
+```
+[composer]_[category]_[performance_quality]_score.csv
+```
+Example:
+```
+bach_note_perfect1_score.csv
+chopin_dynamic_bad2_score.csv
 ```
 
----
-
-More files and details coming soon!
