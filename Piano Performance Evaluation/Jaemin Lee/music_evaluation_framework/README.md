@@ -1,5 +1,3 @@
----
-
 ## 1. Evaluator Consistency by Piece
 
 **Purpose**  
