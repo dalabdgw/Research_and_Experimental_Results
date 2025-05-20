@@ -14,4 +14,5 @@ The heatmap below illustrates how consistently each evaluator pair rated perform
 - *Chopin Nocturn* showed particularly low agreement across all pairs, suggesting it may be more subjective or inconsistently evaluated.
 
 **Visualization**  
-![Evaluator Consistency by Piece](./alt/1. 전체 연주자들간 일관성/evaluator_consistency_by_piece.png)
+![Evaluator Consistency](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/1.%20%EC%A0%84%EC%B2%B4%20%EC%97%B0%EC%A3%BC%EC%9E%90%EB%93%A4%EA%B0%84%20%EC%9D%BC%EA%B4%80%EC%84%B1/evaluator_consistency_by_piece.png?raw=true)
+
