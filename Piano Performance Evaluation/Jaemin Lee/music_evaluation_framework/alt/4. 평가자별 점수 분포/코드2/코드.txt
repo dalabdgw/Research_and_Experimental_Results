@@ -1,0 +1,81 @@
+import zipfile
+import os
+import glob
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. extract_avg.zip 압축 해제
+zip_path = "/mnt/data/extract_avg.zip"
+extract_path = "/mnt/data/extract_avg"
+with zipfile.ZipFile(zip_path, 'r') as zip_ref:
+    zip_ref.extractall(extract_path)
+
+# 2. 설정
+evaluators = ["김진희", "박재오", "유현성", "이정욱"]
+evaluator_eng = {"김진희": "Kim", "박재오": "Park", "유현성": "Yoo", "이정욱": "Lee"}
+pieces = ["bach", "beethoven", "chopin", "chopin_prelude", "mozart"]
+players = ["hyungsung", "jeo", "jihyun", "jinhee", "jungwook"]
+
+# 3. 점수 수집
+score_data = []
+
+for evaluator in evaluators:
+    for piece in pieces:
+        for player in players:
+            folder = os.path.join(extract_path, evaluator, piece, player)
+            if not os.path.exists(folder):
+                continue
+            csv_files = glob.glob(os.path.join(folder, "*.csv"))
+            for file in csv_files:
+                try:
+                    df = pd.read_csv(file, encoding="cp949")
+                except:
+                    try:
+                        df = pd.read_csv(file, encoding="utf-8")
+                    except:
+                        continue
+                if 'segment' in df.columns:
+                    df = df.drop(columns=['segment'])
+                melted = df.melt(var_name='criteria', value_name='score')
+                melted['evaluator'] = evaluator_eng[evaluator]
+                score_data.append(melted)
+
+# 4. 데이터 정리 및 숫자형 변환
+score_df = pd.concat(score_data, ignore_index=True)
+score_df['score'] = pd.to_numeric(score_df['score'], errors='coerce')
+score_df = score_df.dropna(subset=['score'])
+score_df = score_df[score_df['score'].between(0, 10)]
+
+# 5. 평가자별 평균 및 표준편차 계산
+evaluator_stats = score_df.groupby("evaluator")["score"].agg(["mean", "std"]).reset_index()
+evaluator_stats.columns = ["Evaluator", "Mean Score", "Score Std Dev"]
+
+# 6. 시각화 (오차막대 포함 평균 점수 그래프)
+plt.figure(figsize=(10, 6))
+sns.barplot(data=evaluator_stats, x="Evaluator", y="Mean Score", color="skyblue", edgecolor="black")
+
+plt.errorbar(x=np.arange(len(evaluator_stats)),
+             y=evaluator_stats["Mean Score"],
+             yerr=evaluator_stats["Score Std Dev"],
+             fmt='none', c='black', capsize=5, label="±1 std")
+
+plt.title("Average Score and Variability by Evaluator")
+plt.ylabel("Mean Score")
+plt.ylim(0, 10)
+plt.grid(True, axis='y')
+plt.legend()
+plt.tight_layout()
+
+# 저장
+plot_path = "/mnt/data/evaluator_score_scale.png"
+plt.savefig(plot_path, dpi=300)
+plt.show()
+
+# 표도 저장 가능 (선택)
+csv_path = "/mnt/data/evaluator_score_statistics.csv"
+evaluator_stats.to_csv(csv_path, index=False)
+
+# 출력
+print(plot_path, csv_path)

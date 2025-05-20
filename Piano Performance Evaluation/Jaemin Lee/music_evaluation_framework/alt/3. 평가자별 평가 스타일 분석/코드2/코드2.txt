@@ -1,0 +1,79 @@
+import zipfile
+import os
+import glob
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 1. ZIP 파일 압축 해제
+uploaded_zip = "/mnt/data/extract_avg.zip"
+extracted_folder = "/mnt/data/extract_avg"
+
+with zipfile.ZipFile(uploaded_zip, 'r') as zip_ref:
+    zip_ref.extractall(extracted_folder)
+
+# 2. 기본 설정
+base_dir = extracted_folder
+players = ["hyungsung", "jeo", "jihyun", "jinhee", "jungwook"]
+evaluators = ["김진희", "박재오", "유현성", "이정욱"]
+evaluator_english = {"김진희": "Kim", "박재오": "Park", "유현성": "Yoo", "이정욱": "Lee"}
+pieces = ["bach", "beethoven", "chopin", "chopin_prelude", "mozart"]
+
+# 3. 점수 수집 및 범주화
+all_scores = []
+
+for evaluator in evaluators:
+    for piece in pieces:
+        for player in players:
+            path = os.path.join(base_dir, evaluator, piece, player)
+            if os.path.exists(path):
+                csv_files = glob.glob(os.path.join(path, "*.csv"))
+                for file in csv_files:
+                    try:
+                        df = pd.read_csv(file, encoding="cp949")
+                    except:
+                        try:
+                            df = pd.read_csv(file, encoding="utf-8")
+                        except:
+                            continue
+                    if 'segment' in df.columns:
+                        df = df.drop(columns=['segment'])
+                    for score in df.values.flatten():
+                        all_scores.append((evaluator_english[evaluator], score))
+
+# 4. 범주 정의 및 집계
+score_bins = {
+    "High (8–10)": lambda x: 8 <= x <= 10,
+    "Mid (6–7)": lambda x: 6 <= x <= 7,
+    "Low (0–5)": lambda x: 0 <= x <= 5,
+}
+
+score_distribution = {}
+
+for evaluator in evaluator_english.values():
+    scores = [s for e, s in all_scores if e == evaluator]
+    total = len(scores)
+    distribution = {}
+    for label, condition in score_bins.items():
+        count = sum(1 for s in scores if condition(s))
+        distribution[label] = round(100 * count / total, 1) if total > 0 else 0.0
+    score_distribution[evaluator] = distribution
+
+# 5. 시각화
+df = pd.DataFrame(score_distribution).T
+df = df[["High (8–10)", "Mid (6–7)", "Low (0–5)"]]  # 순서 지정
+
+plt.figure(figsize=(10, 6))
+df.plot(kind="bar", stacked=True, colormap="Set2", edgecolor="black", linewidth=0.7)
+
+plt.title("Score Distribution by Evaluator", fontsize=14)
+plt.ylabel("Percentage (%)")
+plt.xticks(rotation=0)
+plt.ylim(0, 100)
+plt.legend(title="Score Category", bbox_to_anchor=(1.05, 1), loc="upper left")
+plt.tight_layout()
+
+# 6. 고해상도 저장
+output_path = "/mnt/data/score_distribution_by_evaluator.png"
+plt.savefig(output_path, dpi=300)
+plt.show()

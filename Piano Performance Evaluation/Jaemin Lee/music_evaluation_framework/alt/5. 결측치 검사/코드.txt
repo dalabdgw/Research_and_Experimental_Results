@@ -1,0 +1,60 @@
+import zipfile
+import os
+import glob
+import pandas as pd
+
+# 1. extract_avg.zip 압축 해제
+zip_path = "/mnt/data/extract_avg.zip"
+extract_path = "/mnt/data/extract_avg"
+with zipfile.ZipFile(zip_path, 'r') as zip_ref:
+    zip_ref.extractall(extract_path)
+
+# 2. 설정
+evaluators = ["김진희", "박재오", "유현성", "이정욱"]
+pieces = ["bach", "beethoven", "chopin", "chopin_prelude", "mozart"]
+players = ["hyungsung", "jeo", "jihyun", "jinhee", "jungwook"]
+
+# 3. 각 항목별 결측치 및 전체 수 계산
+criteria_missing_counts = {}
+
+for evaluator in evaluators:
+    for piece in pieces:
+        for player in players:
+            folder = os.path.join(extract_path, evaluator, piece, player)
+            if not os.path.exists(folder):
+                continue
+            csv_files = glob.glob(os.path.join(folder, "*.csv"))
+            for file in csv_files:
+                try:
+                    df = pd.read_csv(file, encoding="cp949")
+                except:
+                    try:
+                        df = pd.read_csv(file, encoding="utf-8")
+                    except:
+                        continue
+
+                # 'segment' 열 제외
+                if 'segment' in df.columns:
+                    df = df.drop(columns=['segment'])
+
+                for col in df.columns:
+                    total = df[col].shape[0]
+                    missing = df[col].isna().sum()
+                    if col not in criteria_missing_counts:
+                        criteria_missing_counts[col] = {'missing': 0, 'total': 0}
+                    criteria_missing_counts[col]['missing'] += missing
+                    criteria_missing_counts[col]['total'] += total
+
+# 4. 결과 테이블 생성
+missing_df = pd.DataFrame([
+    {
+        "Criteria": k,
+        "Missing": v["missing"],
+        "Total": v["total"],
+        "Missing Ratio (%)": round(100 * v["missing"] / v["total"], 2)
+    }
+    for k, v in criteria_missing_counts.items()
+])
+
+# 5. 결과 확인
+import ace_tools as tools; tools.display_dataframe_to_user(name="Criteria Missing Summary", dataframe=missing_df)

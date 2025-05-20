@@ -1,0 +1,130 @@
+import zipfile
+import os
+import glob
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 1. extract_avg.zip 압축 해제
+uploaded_zip = "/mnt/data/extract_avg.zip"
+extracted_folder = "/mnt/data/extract_avg"
+
+with zipfile.ZipFile(uploaded_zip, 'r') as zip_ref:
+    zip_ref.extractall(extracted_folder)
+
+# 2. 기본 경로와 설정
+base_dir = extracted_folder
+players = ["hyungsung", "jeo", "jihyun", "jinhee", "jungwook"]
+evaluators = ["김진희", "박재오", "유현성", "이정욱"]
+pieces = ["bach", "beethoven", "chopin", "chopin_prelude", "mozart"]
+
+# 평가자 영어 이름 매핑
+evaluator_english = {
+    "김진희": "Kim",
+    "박재오": "Park",
+    "유현성": "Yoo",
+    "이정욱": "Lee"
+}
+
+# 3. FC와 HFC 컬럼 정의
+fc_columns = ["음정의 정확성", "셈여림", "페달링"]
+hfc_columns = ["톤", "레가토", "해석", "프레이징", "멜로디", "음악적 표현력", "음악의 구조", "보이싱", "음의 길이와 관련된 아티큘레이션", "리듬"]
+
+# 4. 평가자별 MSE 계산
+results = []
+
+for evaluator in evaluators:
+    fc_scores = []
+    hfc_scores = []
+
+    for piece in pieces:
+        for player in players:
+            path = os.path.join(base_dir, evaluator, piece, player)
+            if os.path.exists(path):
+                csv_files = glob.glob(os.path.join(path, "*.csv"))
+
+                for file in csv_files:
+                    try:
+                        df = pd.read_csv(file, encoding="cp949")
+                    except:
+                        try:
+                            df = pd.read_csv(file, encoding="utf-8")
+                        except:
+                            continue
+
+                    if set(fc_columns).issubset(df.columns):
+                        fc_scores.append(df[fc_columns].values.flatten())
+                    if set(hfc_columns).issubset(df.columns):
+                        hfc_scores.append(df[hfc_columns].values.flatten())
+
+    if fc_scores:
+        fc_scores = np.concatenate(fc_scores)
+        fc_mean = np.mean(fc_scores)
+        fc_mse = np.mean((fc_scores - fc_mean) ** 2)
+    else:
+        fc_mse = np.nan
+
+    if hfc_scores:
+        hfc_scores = np.concatenate(hfc_scores)
+        hfc_mean = np.mean(hfc_scores)
+        hfc_mse = np.mean((hfc_scores - hfc_mean) ** 2)
+    else:
+        hfc_mse = np.nan
+
+    results.append({
+        "Evaluator": evaluator_english.get(evaluator, evaluator),
+        "FC_MSE": fc_mse,
+        "HFC_MSE": hfc_mse
+    })
+
+# 결과 데이터프레임
+results_df = pd.DataFrame(results)
+
+# 5. 평가자 평균 추가
+evaluators_list = results_df["Evaluator"]
+fc_mses = results_df["FC_MSE"]
+hfc_mses = results_df["HFC_MSE"]
+
+fc_mse_avg = fc_mses.mean()
+hfc_mse_avg = hfc_mses.mean()
+
+evaluators_with_avg = list(evaluators_list) + ["Average"]
+fc_mses_with_avg = list(fc_mses) + [fc_mse_avg]
+hfc_mses_with_avg = list(hfc_mses) + [hfc_mse_avg]
+
+# 6. 그래프 그리기
+x = np.arange(len(evaluators_with_avg))
+width = 0.35
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+bars1 = ax.bar(x - width/2, fc_mses_with_avg, width, label='FC MSE', color='lightgreen')
+bars2 = ax.bar(x + width/2, hfc_mses_with_avg, width, label='HFC MSE', color='lightcoral')
+
+ax.set_ylabel('MSE')
+ax.set_xlabel('Evaluator')
+ax.set_title('FC & HFC MSE by Evaluator')
+ax.set_xticks(x)
+ax.set_xticklabels(evaluators_with_avg)
+ax.legend()
+
+# 막대 위에 수치 표시
+for bar in bars1:
+    height = bar.get_height()
+    ax.annotate(f'{height:.2f}',
+                xy=(bar.get_x() + bar.get_width() / 2, height),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha='center', va='bottom', fontsize=8)
+
+for bar in bars2:
+    height = bar.get_height()
+    ax.annotate(f'{height:.2f}',
+                xy=(bar.get_x() + bar.get_width() / 2, height),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha='center', va='bottom', fontsize=8)
+
+plt.tight_layout()
+plt.savefig("/mnt/data/fc_hfc_mse_by_evaluator.png", dpi=300)
+plt.show()
