@@ -83,3 +83,22 @@ To explore individual evaluator styles by clustering their score behavior and vi
 
 **Visualization**
 ![Score Distribution by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/%EC%BD%94%EB%93%9C2/score_distribution_by_evaluator.png?raw=true)
+
+### 🔹 Step 3: Statistical Validation (Chi-squared Test)
+
+**Method**
+1. All evaluation scores were categorized into three bins: **High**, **Mid**, and **Low**.
+2. A **contingency table** was created to count how many scores of each type were given by each evaluator.
+3. A **Chi-squared (χ²) test for independence** was applied to assess whether score distribution depends on evaluator identity.
+4. **Cramér’s V** was calculated to measure the effect size (strength of association).
+
+**Result**
+- **Chi-squared (χ²)**: 41,276.39  
+- **p-value**: < 0.001 (0.0)  
+- **Cramér’s V**: 0.373
+
+**Summary**
+- The very low p-value confirms a **statistically significant difference** in score distributions across evaluators.
+- A **Cramér’s V of 0.373** indicates a **moderate association**, suggesting evaluator identity meaningfully influences scoring tendencies.
+- This statistical step supports and strengthens the visual findings from Step 2.
+
