@@ -142,7 +142,7 @@ To understand the overall and individual evaluator tendencies in score assignmen
 **Summary**
 - Evaluators **Park** and **Lee** had the highest average scores (~7.7).
 - **Kim** had the lowest mean score (5.51), indicating a stricter evaluation tendency.
-- **Yoo** showed the largest score variability (std = 3.25), suggesting inconsistency or a wide scoring range.
+- **Yoo** showed the largest score variability (std = 3.25), suggesting either inconsistency or the use of a broader dynamic range in scoring.
 
 **Table: Average Score and Variability by Evaluator**
 
