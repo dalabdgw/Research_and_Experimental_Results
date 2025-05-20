@@ -144,7 +144,7 @@ To understand the overall and individual evaluator tendencies in score assignmen
 - **Kim** had the lowest mean score (5.51), indicating a stricter evaluation tendency.
 - **Yoo** showed the largest score variability (std = 3.25), suggesting inconsistency or a wide scoring range.
 
-**Score Statistics Table**
+**Table: Average Score and Variability by Evaluator**
 
 | Evaluator | Mean Score | Score Std Dev |
 |-----------|------------|----------------|
