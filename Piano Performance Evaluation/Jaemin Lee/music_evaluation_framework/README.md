@@ -1,3 +1,5 @@
+---
+
 ## 1. Evaluator Consistency by Piece
 
 **Purpose**  
@@ -13,8 +15,11 @@ The heatmap below illustrates how consistently each evaluator pair rated perform
 - Evaluator agreement was strongest in *Chopin Prelude* and *Beethoven Sonata*.
 - *Chopin Nocturn* showed particularly low agreement across all pairs, suggesting it may be more subjective or inconsistently evaluated.
 
-**Visualization**  
+**Visualization** 
+
 ![Evaluator Consistency](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/1.%20%EC%A0%84%EC%B2%B4%20%EC%97%B0%EC%A3%BC%EC%9E%90%EB%93%A4%EA%B0%84%20%EC%9D%BC%EA%B4%80%EC%84%B1/evaluator_consistency_by_piece.png?raw=true)
+
+---
 
 ## 2. Formalization Comparison
 
@@ -35,7 +40,10 @@ To investigate how evaluator consistency varies depending on whether the evaluat
 - The result implies that subjective criteria (HFC) may in practice produce more internally stable evaluations than expected.
 
 **Visualization**  
+
 ![FC vs HFC MSE by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/2.%20%EA%B3%B5%EC%8B%9D%ED%99%94,%20%EB%B9%84%EA%B3%B5%EC%8B%9D%ED%99%94%20%EC%86%8D%EC%84%B1%20%EB%B3%84%20%EC%B0%A8%EC%9D%B4/output.png?raw=true)
+
+---
 
 ## 3. Evaluator Style Profiling (PCA)
 
@@ -63,6 +71,7 @@ To explore individual evaluator styles by clustering their score behavior and vi
 - The **Moderate group** (blue) occupies a middle ground, showing a mix of behavior.
 
 **Visualization**
+
 ![PCA Evaluator Clustering](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/output.png?raw=true)
 
 ### 🔹 Step 2: Score Distribution Profiling
@@ -82,6 +91,7 @@ To explore individual evaluator styles by clustering their score behavior and vi
 - This step complements Step 1 by highlighting each evaluator's **scoring tendencies and leniency levels**.
 
 **Visualization**
+
 ![Score Distribution by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/%EC%BD%94%EB%93%9C2/score_distribution_by_evaluator.png?raw=true)
 
 ### 🔹 Step 3: Statistical Validation (Chi-squared Test)
@@ -101,6 +111,8 @@ To explore individual evaluator styles by clustering their score behavior and vi
 - The very low p-value confirms a **statistically significant difference** in score distributions across evaluators.
 - A **Cramér’s V of 0.373** indicates a **moderate association**, suggesting evaluator identity meaningfully influences scoring tendencies.
 - This statistical step supports and strengthens the visual findings from Step 2.
+
+---
 
 ## 4. Score Distribution Analysis
 
@@ -126,6 +138,7 @@ To understand the overall and individual evaluator tendencies in score assignmen
   - **Yoo**'s curve was relatively flat, suggesting higher variation and possibly inconsistent leniency.
 
 **Visualizations**
+
 - **Evaluator-wise KDE Distribution**  
   ![Score Distribution by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/score_distribution_by_evaluator_fixed.png?raw=true)
 
@@ -154,7 +167,10 @@ To understand the overall and individual evaluator tendencies in score assignmen
 | Yoo       | 7.46       | 3.25           |
 
 **Visualization**
+
 ![Evaluator Score Scale](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/%EC%BD%94%EB%93%9C2/output.png?raw=true)
+
+---
 
 ## 5. Missing Value Analysis
 
@@ -189,6 +205,8 @@ To verify the completeness of evaluation data across all criteria by detecting a
 | Dynamics                         | 0       | 11400  | 0.0                |
 | Pedaling                         | 0       | 11400  | 0.0                |
 
+---
+
 ## 6. Correlation Analysis of Evaluation Criteria
 
 **Purpose**  
@@ -208,4 +226,5 @@ To examine how closely related the different evaluation criteria are, and to ide
 - These findings may support dimensionality reduction or grouping of criteria in future evaluation rubric designs.
 
 **Visualization**
+
 ![Correlation Matrix of Evaluation Criteria](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/6.%20%ED%95%AD%EB%AA%A9%20%EA%B0%84%20%EC%83%81%EA%B4%80%EA%B4%80%EA%B3%84%20%EB%B6%84%EC%84%9D%20%EC%8B%A4%ED%97%98/output.png?raw=true)
