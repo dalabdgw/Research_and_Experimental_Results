@@ -1,3 +1,36 @@
+## 📁 Input Data
+
+All experiments in this repository are based on a shared dataset extracted from `extract_avg.zip`. This zip file contains evaluation scores structured by evaluator, piece, and performer, as shown below:
+
+extract_avg/
+├── Evaluator Name/
+│ ├── Piece Name/
+│ │ ├── Performer Name/
+│ │ │ ├── {piece}{criterion}{version}.csv
+│ │ │ ├── ...
+
+
+- **Evaluators**: 김진희, 박재오, 유현성, 이정욱  
+- **Pieces**: Bach, Beethoven, Mozart, Chopin, Chopin Prelude  
+- **Performers**: hyungsung, jeo, jihyun, jinhee, jungwook  
+- Each CSV file contains segment-level scores across 13 evaluation criteria (e.g., Tone, Rhythm, Interpretation, etc.)
+
+All experiments begin by unzipping and traversing this structure to load and aggregate evaluation data.
+
+### 📄 File Naming Convention
+
+Each score file follows the format:
+{piece}{criterion}{version}.csv
+- **piece**: Name of the musical piece (e.g., `chopin_prelude`, `beethoven`)
+- **criterion**: Evaluation focus such as `note`, `dynamic`, `pedal`
+- **version**: A performance variation or quality label (e.g., `perfect`, `perfect1`, `bad2`)
+
+**Examples:**
+- `chopin_prelude_pedal_perfect.csv`
+- `mozart_note_bad1.csv`
+
+---
+
 ## 1. Evaluator Consistency by Piece
 
 **Purpose**  
