@@ -131,3 +131,28 @@ To understand the overall and individual evaluator tendencies in score assignmen
 
 - **Overall Score Histogram**  
   ![Overall Score Distribution](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/overall_score_distribution_fixed.png?raw=true)
+
+### 🔹 Step 2: Evaluator Mean and Variability
+
+**Method**
+1. All evaluation scores were collected and preprocessed (removing non-numeric and out-of-range values).
+2. For each evaluator, the **mean** and **standard deviation** of all scores were calculated.
+3. A bar plot with **error bars (±1 std)** was created to visualize both central tendency and variability.
+
+**Summary**
+- Evaluators **Park** and **Lee** had the highest average scores (~7.7).
+- **Kim** had the lowest mean score (5.51), indicating a stricter evaluation tendency.
+- **Yoo** showed the largest score variability (std = 3.25), suggesting inconsistency or a wide scoring range.
+
+**Score Statistics Table**
+
+| Evaluator | Mean Score | Score Std Dev |
+|-----------|------------|----------------|
+| Kim       | 5.51       | 1.60           |
+| Lee       | 7.70       | 1.82           |
+| Park      | 7.72       | 1.90           |
+| Yoo       | 7.46       | 3.25           |
+
+**Visualization**
+![Evaluator Score Scale](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/%EC%BD%94%EB%93%9C2/output.png?raw=true)
+
