@@ -36,3 +36,31 @@ To investigate how evaluator consistency varies depending on whether the evaluat
 
 **Visualization**  
 ![FC vs HFC MSE by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/2.%20%EA%B3%B5%EC%8B%9D%ED%99%94,%20%EB%B9%84%EA%B3%B5%EC%8B%9D%ED%99%94%20%EC%86%8D%EC%84%B1%20%EB%B3%84%20%EC%B0%A8%EC%9D%B4/output.png?raw=true)
+
+## 3. Evaluator Style Profiling (PCA)
+
+**Purpose**  
+To explore individual evaluator styles by clustering their score behavior and visualizing patterns using Principal Component Analysis (PCA).
+
+---
+
+### 🔹 Step 1: Evaluator Clustering and PCA Projection
+
+**Method**
+1. All evaluation files were processed to calculate the average score of each evaluator for each performer.
+2. Evaluators were clustered into 3 groups using **KMeans (k=3)**, based on their average scoring patterns.
+3. All segment-level evaluation data were gathered, with each data point labeled according to the evaluator’s assigned cluster.
+4. A **PCA (Principal Component Analysis)** was applied to reduce the high-dimensional score vectors to 2D.
+5. The resulting 2D coordinates were plotted, colored by evaluator group:
+   - Cluster 0: **Moderate**
+   - Cluster 1: **Strict**
+   - Cluster 2: **Lenient**
+
+**Summary**
+- The PCA projection revealed three distinguishable evaluator styles.
+- The **Strict group** (orange) tends to cluster tightly in the center-right region, reflecting more conservative scoring.
+- The **Lenient group** (green) spreads more broadly, often scoring higher across segments.
+- The **Moderate group** (blue) occupies a middle ground, showing a mix of behavior.
+
+**Visualization**
+![PCA Evaluator Clustering](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/output.png?raw=true)
