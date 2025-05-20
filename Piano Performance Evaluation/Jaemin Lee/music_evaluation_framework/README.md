@@ -3,12 +3,16 @@
 All experiments in this repository are based on a shared dataset extracted from `extract_avg.zip`. This zip file contains evaluation scores structured by evaluator, piece, and performer, as shown below:
 
 extract_avg/
-├── Evaluator Name/
-│ ├── Piece Name/
-│ │ ├── Performer Name/
-│ │ │ ├── {piece}{criterion}{version}.csv
-│ │ │ ├── ...
-
+├── 김진희/
+│ ├── beethoven/
+│ │ ├── jinhee/
+│ │ │ ├── beethoven_note_perfect1.csv
+│ │ │ ├── beethoven_pedal_bad1.csv
+│ │ │ └── ...
+│ └── ...
+├── 박재오/
+│ └── ...
+└── ...
 
 - **Evaluators**: 김진희, 박재오, 유현성, 이정욱  
 - **Pieces**: Bach, Beethoven, Mozart, Chopin, Chopin Prelude  
