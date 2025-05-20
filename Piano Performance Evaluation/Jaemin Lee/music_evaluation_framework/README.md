@@ -156,3 +156,35 @@ To understand the overall and individual evaluator tendencies in score assignmen
 **Visualization**
 ![Evaluator Score Scale](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/%EC%BD%94%EB%93%9C2/output.png?raw=true)
 
+## 5. Missing Value Analysis
+
+**Purpose**  
+To verify the completeness of evaluation data across all criteria by detecting any missing (NaN) values.
+
+**Method**
+1. For each evaluator, piece, and performer, all score files were scanned.
+2. The `segment` column was excluded from analysis.
+3. For each evaluation criterion, the **total number of entries** and the **number of missing values** were computed.
+4. The **missing ratio (%)** was calculated as a percentage of total entries.
+
+**Summary**
+- No missing values were found in any evaluation criteria.
+- The data integrity is excellent, with **0.0% missing ratio** across all 13 evaluation aspects.
+
+**Table: Missing Value Summary by Evaluation Criteria**
+
+| Criteria                              | Missing | Total | Missing Ratio (%) |
+|---------------------------------------|---------|--------|--------------------|
+| 톤                                    | 0       | 11400  | 0.0                |
+| 레가토                                | 0       | 11400  | 0.0                |
+| 해석                                  | 0       | 11400  | 0.0                |
+| 프레이징                              | 0       | 11400  | 0.0                |
+| 멜로디                                | 0       | 11400  | 0.0                |
+| 음악적 표현력                         | 0       | 11400  | 0.0                |
+| 음악의 구조                           | 0       | 11400  | 0.0                |
+| 보이싱                                | 0       | 11400  | 0.0                |
+| 음의 길이와 관련된 아티큘레이션      | 0       | 11400  | 0.0                |
+| 리듬                                  | 0       | 11400  | 0.0                |
+| 음정의 정확성                         | 0       | 11400  | 0.0                |
+| 셈여림                                | 0       | 11400  | 0.0                |
+| 페달링                                | 0       | 11400  | 0.0                |
