@@ -64,3 +64,22 @@ To explore individual evaluator styles by clustering their score behavior and vi
 
 **Visualization**
 ![PCA Evaluator Clustering](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/output.png?raw=true)
+
+### 🔹 Step 2: Score Distribution Profiling
+
+**Method**
+1. All segment-level evaluation scores were collected from CSV files, excluding the `segment` column.
+2. Each score was categorized into one of three bins:
+   - **High (8–10)**
+   - **Mid (6–7)**
+   - **Low (0–5)**
+3. For each evaluator, the percentage of scores falling into each bin was calculated.
+4. The results were visualized using a stacked bar chart.
+
+**Summary**
+- Evaluator **Park** gave the most **High (8–10)** scores, while **Kim** showed a more balanced distribution.
+- Evaluator **Yoo** had a notable portion of **Low (0–5)** scores, indicating a stricter evaluation tendency.
+- This step complements Step 1 by highlighting each evaluator's **scoring tendencies and leniency levels**.
+
+**Visualization**
+![Score Distribution by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/%EC%BD%94%EB%93%9C2/score_distribution_by_evaluator.png?raw=true)
