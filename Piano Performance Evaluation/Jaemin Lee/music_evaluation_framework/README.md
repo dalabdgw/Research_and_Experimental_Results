@@ -102,3 +102,32 @@ To explore individual evaluator styles by clustering their score behavior and vi
 - A **Cramér’s V of 0.373** indicates a **moderate association**, suggesting evaluator identity meaningfully influences scoring tendencies.
 - This statistical step supports and strengthens the visual findings from Step 2.
 
+## 4. Score Distribution Analysis
+
+**Purpose**  
+To understand the overall and individual evaluator tendencies in score assignment by examining detailed score distributions.
+
+---
+
+### 🔹 Step 1: Histogram & KDE Analysis of Score Distribution
+
+**Method**
+1. All evaluation scores across all evaluators, pieces, and performers were collected and flattened.
+2. Non-numeric and out-of-range values were filtered out (valid range: 0–10).
+3. Two visualizations were created:
+   - A **histogram** showing the overall score frequency distribution across all evaluators.
+   - A **KDE (Kernel Density Estimate)** plot comparing score distributions for each evaluator.
+
+**Summary**
+- The **overall score distribution** is right-skewed, with a clear peak around **8–10**, suggesting a general tendency toward higher scores.
+- In the evaluator-wise KDE plot:
+  - **Lee** and **Park** showed tighter distributions centered near the top of the scale.
+  - **Kim** demonstrated a broader spread, indicating a more moderate scoring pattern.
+  - **Yoo**'s curve was relatively flat, suggesting higher variation and possibly inconsistent leniency.
+
+**Visualizations**
+- **Evaluator-wise KDE Distribution**  
+  ![Score Distribution by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/score_distribution_by_evaluator_fixed.png?raw=true)
+
+- **Overall Score Histogram**  
+  ![Overall Score Distribution](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/overall_score_distribution_fixed.png?raw=true)
