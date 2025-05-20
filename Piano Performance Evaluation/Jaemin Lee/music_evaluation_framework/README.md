@@ -48,8 +48,6 @@ To investigate how evaluator consistency varies depending on whether the evaluat
 **Purpose**  
 To explore individual evaluator styles by clustering their score behavior and visualizing patterns using Principal Component Analysis (PCA).
 
----
-
 ### 🔹 Step 1: Evaluator Clustering and PCA Projection
 
 **Method**
@@ -72,6 +70,8 @@ To explore individual evaluator styles by clustering their score behavior and vi
 
 ![PCA Evaluator Clustering](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/output.png?raw=true)
 
+---
+
 ### 🔹 Step 2: Score Distribution Profiling
 
 **Method**
@@ -91,6 +91,8 @@ To explore individual evaluator styles by clustering their score behavior and vi
 **Visualization**
 
 ![Score Distribution by Evaluator](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/3.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%ED%8F%89%EA%B0%80%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%EB%B6%84%EC%84%9D/%EC%BD%94%EB%93%9C2/score_distribution_by_evaluator.png?raw=true)
+
+---
 
 ### 🔹 Step 3: Statistical Validation (Chi-squared Test)
 
@@ -117,8 +119,6 @@ To explore individual evaluator styles by clustering their score behavior and vi
 **Purpose**  
 To understand the overall and individual evaluator tendencies in score assignment by examining detailed score distributions.
 
----
-
 ### 🔹 Step 1: Histogram & KDE Analysis of Score Distribution
 
 **Method**
@@ -142,6 +142,8 @@ To understand the overall and individual evaluator tendencies in score assignmen
 
 - **Overall Score Histogram**  
   ![Overall Score Distribution](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/4.%20%ED%8F%89%EA%B0%80%EC%9E%90%EB%B3%84%20%EC%A0%90%EC%88%98%20%EB%B6%84%ED%8F%AC/overall_score_distribution_fixed.png?raw=true)
+
+---
 
 ### 🔹 Step 2: Evaluator Mean and Variability
 
