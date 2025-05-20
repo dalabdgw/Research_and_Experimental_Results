@@ -173,18 +173,39 @@ To verify the completeness of evaluation data across all criteria by detecting a
 
 **Table: Missing Value Summary by Evaluation Criteria**
 
-| Criteria                              | Missing | Total | Missing Ratio (%) |
-|---------------------------------------|---------|--------|--------------------|
-| 톤                                    | 0       | 11400  | 0.0                |
-| 레가토                                | 0       | 11400  | 0.0                |
-| 해석                                  | 0       | 11400  | 0.0                |
-| 프레이징                              | 0       | 11400  | 0.0                |
-| 멜로디                                | 0       | 11400  | 0.0                |
-| 음악적 표현력                         | 0       | 11400  | 0.0                |
-| 음악의 구조                           | 0       | 11400  | 0.0                |
-| 보이싱                                | 0       | 11400  | 0.0                |
-| 음의 길이와 관련된 아티큘레이션      | 0       | 11400  | 0.0                |
-| 리듬                                  | 0       | 11400  | 0.0                |
-| 음정의 정확성                         | 0       | 11400  | 0.0                |
-| 셈여림                                | 0       | 11400  | 0.0                |
-| 페달링                                | 0       | 11400  | 0.0                |
+| Criteria                         | Missing | Total | Missing Ratio (%) |
+|----------------------------------|---------|--------|--------------------|
+| Tone                             | 0       | 11400  | 0.0                |
+| Legato                           | 0       | 11400  | 0.0                |
+| Interpretation                   | 0       | 11400  | 0.0                |
+| Phrasing                         | 0       | 11400  | 0.0                |
+| Melody                           | 0       | 11400  | 0.0                |
+| Expressiveness                   | 0       | 11400  | 0.0                |
+| Musical Structure                | 0       | 11400  | 0.0                |
+| Voicing                          | 0       | 11400  | 0.0                |
+| Articulation (Length-related)    | 0       | 11400  | 0.0                |
+| Rhythm                           | 0       | 11400  | 0.0                |
+| Pitch Accuracy                   | 0       | 11400  | 0.0                |
+| Dynamics                         | 0       | 11400  | 0.0                |
+| Pedaling                         | 0       | 11400  | 0.0                |
+
+## 6. Correlation Analysis of Evaluation Criteria
+
+**Purpose**  
+To examine how closely related the different evaluation criteria are, and to identify potential overlaps or redundancies in assessment dimensions.
+
+**Method**
+1. All evaluation score CSV files were loaded from all evaluators, pieces, and performers.
+2. The `segment` column was excluded and all score columns were converted to numeric form.
+3. Column headers were standardized into English for clarity.
+4. A **Pearson correlation matrix** was computed across all 13 evaluation criteria.
+5. A heatmap was generated to visualize the inter-criterion relationships.
+
+**Summary**
+- Most expressive and musicality-related criteria (e.g., **phrasing**, **melody**, **interpretation**, **form/structure**) show very strong correlations (**≥ 0.85**), suggesting evaluators perceive them similarly.
+- More mechanical criteria like **note accuracy**, **dynamics**, and **pedaling** showed **lower correlations** with expressive features, indicating a more distinct evaluation dimension.
+- **Pedaling** was the least correlated with most other criteria, while **phrasing** and **melody** were among the most interconnected.
+- These findings may support dimensionality reduction or grouping of criteria in future evaluation rubric designs.
+
+**Visualization**
+![Correlation Matrix of Evaluation Criteria](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/6.%20%ED%95%AD%EB%AA%A9%20%EA%B0%84%20%EC%83%81%EA%B4%80%EA%B4%80%EA%B3%84%20%EB%B6%84%EC%84%9D%20%EC%8B%A4%ED%97%98/output.png?raw=true)
