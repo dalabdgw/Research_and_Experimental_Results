@@ -266,4 +266,4 @@ To examine how closely related the different evaluation criteria are, and to ide
 
 **Visualization**
 
-![Correlation Matrix of Evaluation Criteria](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Piano%20Performance%20Evaluation/Jaemin%20Lee/music_evaluation_framework/alt/6.%20%ED%95%AD%EB%AA%A9%20%EA%B0%84%20%EC%83%81%EA%B4%80%EA%B4%80%EA%B3%84%20%EB%B6%84%EC%84%9D%20%EC%8B%A4%ED%97%98/output.png?raw=true)
+![Correlation Matrix of Evaluation Criteria](https://github.com/dalabdgw/Research_and_Experimental_Results/blob/main/Analysis%20of%20Piano%20Performance%20Evaluation%20Dataset/alt/6.%20%ED%95%AD%EB%AA%A9%20%EA%B0%84%20%EC%83%81%EA%B4%80%EA%B4%80%EA%B3%84%20%EB%B6%84%EC%84%9D%20%EC%8B%A4%ED%97%98/output.png?raw=true)
