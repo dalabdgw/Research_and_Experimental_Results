@@ -61,7 +61,7 @@ MIDI2Score/
 ```
 
 > **중복/뻥튀기 방지:** 재귀 스캔에서 `data/`, `work/`, `Midi2Vec/` 는 제외합니다.
-> 실제 학습·예측은 **`data/midi_raw/`** 파일만 사용하고, 원본은 **`input_data/`**에 보관합니다.
+> 실제 학습·예측은 **`data/midi_raw/`** 파일만 사용하고, 원본은 `input_data/`에 보관합니다.
 
 ---
 
