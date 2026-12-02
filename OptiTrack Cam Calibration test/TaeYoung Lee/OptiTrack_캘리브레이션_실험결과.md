@@ -33,13 +33,15 @@ optitrack 카메라를 세팅하기 위한 과정
 
 Mean Ray Error 비교
 
-!스크린샷 2026-12-02 오전 9.06.24.png
+<img width="755" height="356" alt="스크린샷 2026-12-02 오전 9 06 24" src="https://github.com/user-attachments/assets/f39ee52f-9edd-4283-b934-42d16df74ab5" />
+
 
 첫 번째 측정 결과부분이 뭔가 이상하다.
 
 Mean Wand Error 비교
 
-!Mean Wand Error 비교.png
+<img width="768" height="432" alt="Mean Wand Error 비교" src="https://github.com/user-attachments/assets/eee34cbe-28a9-4a28-8df1-ef199f333ae7" />
+
 
 Mean Ray Error와 Mean Wand Error가 항상 같은 방향으로 변하지 않는다
 
